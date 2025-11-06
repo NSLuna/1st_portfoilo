@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>루나의 포트폴리오</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+
+    <style>
+        /* --- Project 카드 & 모달 전용 스타일 --- */
+        #projects {
+            background-color: #f4ebff;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .project-card {
+            background-color: #ede4f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        .project-title {
+            font-weight: bold;
+            font-size: 18px;
+            color: #6a4c9c;
+        }
+
+        .project-desc {
+            color: #4b3c6b;
+            margin: 5px 0 10px;
+        }
+
+        .project-link {
+            color: #7b5cb8;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* 모달 배경 */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* 모달 내용 */
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            width: 400px;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .modal-content img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="logo-title">
+        <img src="\image\제목 없음-2.png" alt="루나 로고">
+        <h1>Luna’s Portfolio</h1>
+        <img src="\image\제목 없음-1.png" alt="루나 로고">
+    </div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
+    </nav>
+</header>
+
+<!-- About 섹션 -->
+<section id="about">
+    <h2>About</h2>
+    <div class="about-content">
+        <img src="\image\제목 없음-1.png" alt="루나 이미지">
+        <p>
+            루나는 노력하는 개발자입니다. Java와 Python을 좋아하며,
+            웹 개발과 데이터분석에 진심입니다.
+        </p>
+    </div>
+</section>
+
+<!-- Skills 섹션 -->
+<section id="skills">
+    <h2>Skills</h2>
+    <ul>
+        <li>Java</li>
+        <li>Python & Pandas</li>
+        <li>MySQL</li>
+        <li>Spring Boot</li>
+        <li>Thymeleaf</li>
+        <li>HTML/CSS</li>
+        <li>Git</li>
+    </ul>
+</section>
+
+<!-- Projects 섹션 -->
+<section id="projects">
+    <h2>Project</h2>
+
+    <!-- 프로젝트 1 -->
+    <div class="project-card">
+        <img class="project-thumb" src="/images/project1_thumb.jpg" alt="프로젝트 1 썸네일">
+        <div class="project-info">
+            <div class="project-title">프로젝트 1</div>
+            <div class="project-desc">딥러닝 모델 시각화 + Flask 연동</div>
+            <span class="project-link" onclick="openModal('modal1')">자세히 보기</span>
+        </div>
+    </div>
+
+    <!-- 프로젝트 2 -->
+    <div class="project-card">
+        <img class="project-thumb" src="/images/project2_thumb.jpg" alt="프로젝트 2 썸네일">
+        <div class="project-info">
+            <div class="project-title">프로젝트 2</div>
+            <div class="project-desc">실시간 데이터 피드백 챗봇</div>
+            <span class="project-link" onclick="openModal('modal2')">자세히 보기</span>
+        </div>
+    </div>
+</section>
+
+<!-- 모달 1 -->
+<div class="modal-bg" id="modal1">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal1')">&times;</span>
+        <img src="/images/project1.jpg" alt="프로젝트 1 이미지">
+
+        <hr>
+        <h4>🧰 사용 기술</h4>
+        <p>Python, Flask, Matplotlib, HTML/CSS</p>
+
+        <hr>
+        <h4>📋 프로젝트 설명</h4>
+        <p>
+            딥러닝 학습 결과를 시각화하고 Flask 서버를 통해 웹에서 예측 결과를 확인할 수 있도록 구현했습니다.
+            데이터 전처리부터 시각화까지 전 과정을 자동화하여, 사용자가 업로드만 하면 결과를 즉시 확인할 수 있습니다.
+        </p>
+    </div>
+</div>
+
+<!-- 모달 2 -->
+<div class="modal-bg" id="modal2">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal2')">&times;</span>
+        <img src="/images/project2.jpg" alt="프로젝트 2 이미지">
+
+        <hr>
+        <h4>🧰 사용 기술</h4>
+        <p>Java, Spring Boot, WebSocket, Chart.js</p>
+
+        <hr>
+        <h4>📋 프로젝트 설명</h4>
+        <p>
+            실시간 학습 로그를 수집하고, AI 챗봇이 이를 분석해 피드백하는 시스템을 구현했습니다.
+            모델의 손실값과 정확도를 실시간으로 그래프화하여 사용자에게 시각적 피드백을 제공합니다.
+        </p>
+    </div>
+</div>
+
+<script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+</script>
+
+
+
+<!-- Blog 섹션 -->
+<section id="blog">
+    <h2>Blog</h2>
+    <p>블로그 링크 : <a href="#" target="_blank">my-blog.com</a></p>
+</section>
+
+<!-- 모달 1 -->
+<div class="modal-bg" id="modal1">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal1')">&times;</span>
+        <img src="/images/project1.jpg" alt="프로젝트 1 이미지">
+        <h3>프로젝트 1</h3>
+        <p>딥러닝 모델을 시각화하고 Flask 서버로 웹에서 예측 결과를 보여주는 프로젝트입니다.</p>
+    </div>
+</div>
+
+<!-- 모달 2 -->
+<div class="modal-bg" id="modal2">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('modal2')">&times;</span>
+        <img src="/images/project2.jpg" alt="프로젝트 2 이미지">
+        <h3>프로젝트 2</h3>
+        <p>실시간 학습 로그를 받아 분석하고 챗봇 형태로 피드백하는 시스템을 구현했습니다.</p>
+    </div>
+</div>
+
+<script>
+    function openModal(id) {
+        document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+</script>
+</body>
+</html>

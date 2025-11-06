@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>New Project</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<main class="container">
+    <form class="panel" th:action="@{/projects}" method="post" th:object="${project}">
+        <div class="panel__title">새 프로젝트</div>
+        <div class="panel__divider"></div>
+
+        <label>제목</label><input class="input" th:field="*{title}" required/>
+        <label>요약</label><input class="input" th:field="*{summary}" required/>
+        <label>기술 스택</label><input class="input" th:field="*{techStack}" placeholder="Java, Spring Boot, H2"/>
+        <label>상세</label><textarea class="textarea" rows="10" th:field="*{description}" required></textarea>
+
+        <div class="grid grid-3" style="margin-top:8px;">
+            <div><label>배포 URL</label><input class="input" th:field="*{projectUrl}"/></div>
+            <div><label>Repo URL</label><input class="input" th:field="*{repoUrl}"/></div>
+        </div>
+
+        <div style="text-align:right;margin-top:12px;">
+            <a class="link" th:href="@{/projects}" style="margin-right:8px;">취소</a>
+            <button class="tab is-active" type="submit">저장</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

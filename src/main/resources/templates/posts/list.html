@@ -1,0 +1,170 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org" lang="ko">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>게시판 목록</title>-->
+<!--    <link rel="stylesheet" th:href="@{/css/style.css}">-->
+<!--    <style>-->
+<!--        /* 모달 스타일 */-->
+<!--        .modal-bg {-->
+<!--            display: none;-->
+<!--            position: fixed;-->
+<!--            top: 0; left: 0;-->
+<!--            width: 100%; height: 100%;-->
+<!--            background: rgba(0, 0, 0, 0.6);-->
+<!--            justify-content: center;-->
+<!--            align-items: center;-->
+<!--            animation: fadeIn 0.3s ease-in-out;-->
+<!--        }-->
+
+<!--        .modal {-->
+<!--            background: #fff;-->
+<!--            border-radius: 12px;-->
+<!--            padding: 30px;-->
+<!--            width: 500px;-->
+<!--            max-width: 90%;-->
+<!--            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);-->
+<!--            animation: popIn 0.3s ease;-->
+<!--        }-->
+
+<!--        @keyframes fadeIn {-->
+<!--            from { opacity: 0; }-->
+<!--            to { opacity: 1; }-->
+<!--        }-->
+
+<!--        @keyframes popIn {-->
+<!--            from { transform: scale(0.8); opacity: 0; }-->
+<!--            to { transform: scale(1); opacity: 1; }-->
+<!--        }-->
+
+<!--        .modal h3 { color: #5e35b1; margin-top: 0; }-->
+<!--        .close-btn {-->
+<!--            background: #b39ddb;-->
+<!--            border: none;-->
+<!--            color: white;-->
+<!--            border-radius: 8px;-->
+<!--            padding: 6px 10px;-->
+<!--            cursor: pointer;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<section>-->
+<!--    <h2>게시판 목록</h2>-->
+<!--    <table>-->
+<!--        <thead>-->
+<!--        <tr>-->
+<!--            <th>ID</th>-->
+<!--            <th>제목</th>-->
+<!--            <th>작성자</th>-->
+<!--            <th>작성일</th>-->
+<!--        </tr>-->
+<!--        </thead>-->
+<!--        <tbody>-->
+<!--        <tr th:each="post : ${posts}">-->
+<!--            <td th:text="${post.id}"></td>-->
+<!--            <td>-->
+<!--                &lt;!&ndash; 글 제목 클릭 시 팝업 열기 &ndash;&gt;-->
+<!--                <a href="#" th:attr="data-id=${post.id}" class="post-link"-->
+<!--                   th:text="${post.title}"></a>-->
+<!--            </td>-->
+<!--            <td th:text="${post.author}"></td>-->
+<!--            <td th:text="${#temporals.format(post.createdDate, 'yyyy-MM-dd HH:mm')}"></td>-->
+<!--        </tr>-->
+<!--        </tbody>-->
+<!--    </table>-->
+<!--</section>-->
+
+<!--&lt;!&ndash; 모달 영역 &ndash;&gt;-->
+<!--<div class="modal-bg" id="modal-bg">-->
+<!--    <div class="modal" id="modal">-->
+<!--        <h3 id="modal-title"></h3>-->
+<!--        <p id="modal-author"></p>-->
+<!--        <p id="modal-content"></p>-->
+<!--        <button class="close-btn" onclick="closeModal()">닫기</button>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<script>-->
+<!--    const modalBg = document.getElementById('modal-bg');-->
+<!--    const modalTitle = document.getElementById('modal-title');-->
+<!--    const modalAuthor = document.getElementById('modal-author');-->
+<!--    const modalContent = document.getElementById('modal-content');-->
+
+<!--    // 글 클릭 시 JSON 요청-->
+<!--    document.querySelectorAll('.post-link').forEach(link => {-->
+<!--        link.addEventListener('click', e => {-->
+<!--            e.preventDefault();-->
+<!--            const postId = e.target.getAttribute('data-id');-->
+
+<!--            fetch(`/posts/${postId}/json`)-->
+<!--                .then(res => res.json())-->
+<!--                .then(data => {-->
+<!--                    modalTitle.textContent = data.title;-->
+<!--                    modalAuthor.textContent = `작성자: ${data.author}`;-->
+<!--                    modalContent.textContent = data.content;-->
+<!--                    modalBg.style.display = 'flex';-->
+<!--                });-->
+<!--        });-->
+<!--    });-->
+
+<!--    function closeModal() {-->
+<!--        modalBg.style.display = 'none';-->
+<!--    }-->
+
+<!--    // 배경 클릭 시 닫기-->
+<!--    modalBg.addEventListener('click', e => {-->
+<!--        if (e.target === modalBg) closeModal();-->
+<!--    });-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>프로젝트 목록</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f5f5ff;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #5e35b1;
+        }
+
+        .author {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .desc {
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<h2>✨ 프로젝트 목록</h2>
+
+<div th:each="p : ${projects}" class="card">
+    <div class="title" th:text="${p.title}"></div>
+    <div class="author" th:text="'작성자: ' + ${p.author}"></div>
+    <div class="desc" th:text="${p.desc}"></div>
+</div>
+
+</body>
+</html>

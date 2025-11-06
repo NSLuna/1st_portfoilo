@@ -1,0 +1,349 @@
+/* style.css - 파스텔 보라 계열 (정리/수정) */
+
+body {
+  font-family: 'Apple SD Gothic Neo', sans-serif;
+  background-color: #f8f4fc; /* 아주 연한 라벤더 */
+  color: #3e3e3e;
+  margin: 0;
+  padding: 0;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 10px;
+  animation: fadeInDown 1.2s ease;
+}
+
+.logo-title img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.logo-title h1 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff;
+  margin: 0;
+  background: linear-gradient(90deg, #fff, #ffe4ff, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s infinite linear;
+}
+
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+header {
+  background: linear-gradient(270deg, #c8b6ff, #e0bbff, #c8b6ff);
+  background-size: 600% 600%;
+  animation: gradientBG 15s ease infinite;
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  display: block;
+  margin-top: 5px;
+  right: 0;
+  background: #ffebff; /* 연한 핑크 보라 */
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: #ffe4ff; /* 보라빛 강조 */
+}
+
+nav a:hover::after {
+  width: 100%;
+  left: 0;
+  background: #ffe4ff;
+}
+
+nav a:hover { text-decoration: underline; }
+
+section {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f3e8ff; /* 연보라 섹션 배경 */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+section h2 {
+  border-bottom: 2px solid #b39ddb;
+  padding-bottom: 5px;
+  margin: 0 0 16px;       /* 제목은 위쪽에 붙고 아래로 여백 */
+  color: #7e57c2;
+}
+
+/* ------------------ About 레이아웃 고정 ------------------ */
+#about { margin-bottom: 40px; }
+
+/* 핵심: 이 래퍼에 flex + 한 줄 유지 */
+.about-content {
+  display: flex;
+  align-items: center;    /* 이미지-텍스트 수직 중앙 */
+  gap: 24px;
+  flex-wrap: nowrap;      /* ✅ 텍스트가 밑으로 떨어지는 것 방지 */
+}
+
+/* 혹시 남아있을 float 제거 */
+#about img { float: none !important; }
+
+/* 이미지 고정 크기(정사각) + 컷 */
+.about-content img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  flex-shrink: 0;         /* 이미지가 줄어들지 않게 */
+}
+
+/* 텍스트가 옆 공간 전부 쓰도록 + 줄바꿈 정상화 */
+.about-content p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  flex: 1;                /* 남은 공간 채우기 */
+  min-width: 0;           /* ✅ 긴 문장도 옆에서 줄바꿈되도록 */
+  word-break: keep-all;
+}
+
+/* 빈 이미지(파란 네모) 자동 숨김 */
+img[src=""], img:not([src]) { display: none; }
+
+/* 모바일 대응: 세로 스택 */
+@media (max-width: 600px) {
+  .about-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .about-content img {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* ------------------ 공통 리스트/프로젝트 ------------------ */
+ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+ul li {
+  background-color: #e0d7f9; /* 은은한 연보라 태그 */
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  color: #4a4a4a;
+}
+
+#projects div {
+  margin-bottom: 20px;
+  background-color: #ede7f6;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+#projects h3 { margin: 0; color: #5e35b1; }
+
+#projects a {
+  color: #9575cd;
+  text-decoration: none;
+  font-weight: bold;
+}
+#projects a:hover { text-decoration: underline; }
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border-bottom: 1px solid #d0c4f2;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background-color: #e8e0ff;
+  color: #5e35b1;
+}
+
+tr:hover {
+  background-color: #f3e8ff;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background-color: #c8b6ff;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background-color: #b39ddb;
+}
+
+.input,.textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #E6DEFF;background:#F0EBFA;margin:6px 0 10px;}
+
+ /* 카드 전체 영역 */
+    .project-card {
+      display: flex;
+      align-items: center;
+      background-color: #ede4f9;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+
+    /* 썸네일 */
+    .project-thumb {
+      width: 120px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 20px;
+    }
+
+    /* 텍스트 영역 */
+    .project-info {
+      flex: 1;
+    }
+
+    .project-title {
+      font-weight: bold;
+      font-size: 18px;
+      color: #6a4c9c;
+    }
+
+    .project-desc {
+      color: #4b3c6b;
+      margin: 5px 0 10px;
+    }
+
+    .project-link {
+      color: #7b5cb8;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* 모달 */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+      z-index: 1000;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .modal-content {
+      background-color: #fff;
+      padding: 20px 25px;
+      border-radius: 15px;
+      width: 420px;
+      text-align: left;
+      position: relative;
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      from {transform: scale(0.8); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .modal-content hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 10px 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #555;
+    }
+
+    .modal-content h4 {
+      margin-bottom: 5px;
+      color: #6a4c9c;
+    }

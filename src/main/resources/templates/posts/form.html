@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>글 작성</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<section>
+    <h2>새 글 작성</h2>
+    <form th:action="@{/posts}" method="post">
+        <label>제목</label>
+        <input type="text" name="title" required>
+
+        <label>작성자</label>
+        <input type="text" name="author" required>
+
+        <label>내용</label>
+        <textarea name="content" rows="6" required></textarea>
+
+        <button type="submit">등록</button>
+    </form>
+    <a th:href="@{/posts}">목록으로</a>
+</section>
+</body>
+</html>

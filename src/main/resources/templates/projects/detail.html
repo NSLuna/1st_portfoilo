@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="${project.title}">Project</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<main class="container">
+    <article class="panel">
+        <div class="panel__title" th:text="${project.title}">제목</div>
+        <div class="panel__divider"></div>
+        <p class="preview-item__desc" th:text="${project.summary}">요약</p>
+        <div class="preview-item__meta" style="margin-bottom:8px;">
+            <span th:text="${project.techStack}">스택</span>
+        </div>
+        <div class="content" th:utext="${#strings.replace(project.description, '\n', '<br/>')}">상세</div>
+        <div style="margin-top:12px;"><a class="link" th:href="@{/projects}">← 목록</a></div>
+    </article>
+</main>
+</body>
+</html>
